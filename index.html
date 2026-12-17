@@ -7,10 +7,30 @@
   <meta name="description" content="Thanh Long Le — Mathematics & Computer Science student at Ontario Tech University, working on computer vision, 3D reconstruction and data systems.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Fonts load without blocking first paint (the intro starts right away). -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Before first paint: apply the saved theme, and decide whether to play the intro
+    // (once per browser session, never with reduced motion or without JS).
+    (function () {
+      var r = document.documentElement, seen = false;
+      try { var t = localStorage.getItem('theme'); if (t) r.dataset.theme = t; } catch (e) {}
+      try { seen = sessionStorage.getItem('introSeen'); } catch (e) {}
+      if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('intro');
+    })();
+  </script>
 </head>
 <body>
+  <div id="intro" aria-hidden="true">
+    <canvas></canvas>
+    <p class="intro-caption">
+      <span data-count>1,500</span> rotating circles, one Fourier series:
+      <span class="formula">z(t) = &Sigma;<sub>k</sub> c<sub>k</sub> e<sup>2&pi;ikt</sup></span>
+    </p>
+    <button class="intro-skip" type="button" tabindex="-1">Skip &rsaquo;</button>
+  </div>
   <header class="nav">
     <a class="brand" href="#top">TLL</a>
     <nav>
@@ -20,7 +40,7 @@
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    <button id="theme-toggle" type="button"><span class="icon" aria-hidden="true">☀</span> <span class="label">Light</span></button>
   </header>
 
   <main id="top">
@@ -176,20 +196,34 @@
   </main>
 
   <footer>
-    <p>© <span id="year"></span> Thanh Long Le · Hosted on GitHub Pages</p>
+    <p>© <span id="year"></span> Thanh Long Le · Hosted on GitHub Pages ·
+      <button class="replay" type="button" data-replay-intro>Replay the Fourier intro &#8767;</button></p>
   </footer>
 
+  <script src="name-path.js"></script>
+  <script src="intro.js"></script>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     const root = document.documentElement;
-    try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      const dark = root.dataset.theme
-        ? root.dataset.theme === 'dark'
-        : matchMedia('(prefers-color-scheme: dark)').matches;
-      root.dataset.theme = dark ? 'light' : 'dark';
+    // Light / dark switch: the button names the mode it switches to.
+    const toggle = document.getElementById('theme-toggle');
+    const isDark = () => root.dataset.theme
+      ? root.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    function syncToggle() {
+      const dark = isDark();
+      toggle.querySelector('.icon').textContent = dark ? '☀' : '☾';
+      toggle.querySelector('.label').textContent = dark ? 'Light' : 'Dark';
+      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      toggle.title = toggle.getAttribute('aria-label');
+    }
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = isDark() ? 'light' : 'dark';
       try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      syncToggle();
     });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncToggle);
+    syncToggle();
   </script>
 </body>
 </html>

@@ -5,6 +5,8 @@ Personal portfolio site — plain HTML/CSS, no build step, served by GitHub Page
 ## Edit
 
 - `index.html` — content (filled from the Nov 2026 resume). Search for `TODO` for remaining placeholders (project repo links).
+- `intro.js` + `name-path.js` — the Fourier-epicycle intro that draws the name (once per browser session; skipped with reduced motion; "Replay" link in the footer).
+  To change the text, run `python tools/make_name_path.py "Your Text"` (needs matplotlib), which rewrites `name-path.js`.
 - `style.css` — colours live in the `:root` tokens at the top (light and dark).
 
 Preview locally:
