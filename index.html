@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thanh Long Le</title>
+  <meta name="description" content="Thanh Long Le — Mathematics & Computer Science student at Ontario Tech University, working on computer vision, 3D reconstruction and data systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">TLL</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Hi, I'm</p>
+      <h1>Thanh Long Le</h1>
+      <p class="lead">
+        Integrated Mathematics &amp; Computer Science student at <strong>Ontario Tech University</strong>,
+        working on <strong>computer vision</strong>, <strong>3D reconstruction</strong> and
+        <strong>data systems</strong>.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="btn" href="https://github.com/Long-le9281" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        I'm a third-year co-op student (GPA 4.09/4.30, President's Honours List 2024–2026)
+        who likes turning research ideas into working systems. I've built features for a
+        4D Gaussian Splatting pipeline, I'm currently reconstructing 3D scenes from the
+        reflections in people's eyes, and on the job I design data models and dashboards
+        for university risk management.
+      </p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <article class="role">
+          <div class="role-head">
+            <div>
+              <h3>Risk Management Assistant</h3>
+              <p class="org">Office of Risk Management, Ontario Tech University</p>
+            </div>
+            <span class="date">May 2026 – Present</span>
+          </div>
+          <ul>
+            <li>Designed the architecture and technical spec for a centralized enterprise risk register, with role-based access to confidential data.</li>
+            <li>Built and deployed a form-based dashboard app that replaced a manual event-registration workflow for faculty.</li>
+            <li>Turned compliance requirements into data models and system designs for the Director of Risk Management.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head">
+            <div>
+              <h3>Research Assistant</h3>
+              <p class="org">GaMER Lab</p>
+            </div>
+            <span class="date">May 2025 – Aug 2025</span>
+          </div>
+          <ul>
+            <li>Designed and implemented features for a novel 4D Gaussian Splatting (4DGS) pipeline so non-technical users could generate 4D content.</li>
+            <li>Found, documented and resolved 50+ usability issues and bugs with the research team before the first release.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head">
+            <div>
+              <h3>B.Sc. Integrated Mathematics &amp; Computer Science (Co-op)</h3>
+              <p class="org">Ontario Tech University</p>
+            </div>
+            <span class="date">Sep 2024 – May 2028</span>
+          </div>
+          <ul>
+            <li>GPA 4.09 / 4.30 · President's Honours List 2024, 2025, 2026</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card featured">
+          <div class="card-tag">Research · Computer Vision</div>
+          <h3>See The World Through Your Eyes</h3>
+          <p>
+            Reconstructing the scene a person is looking at from the reflections in their
+            corneas. Built on EyeNeRF (CVPR 2024), with diffusion-based refinement of the
+            reconstructions, a Blender pipeline for synthetic eye datasets with ground truth,
+            and evaluation on real captures (PSNR / SSIM / LPIPS).
+          </p>
+          <ul class="tags">
+            <li>NeRF</li><li>nerfstudio</li><li>Stable Diffusion</li><li>Blender</li><li>PyTorch</li>
+          </ul>
+          <a class="link" href="https://github.com/bachnguyennn/See-The-World-Through-Your-Eyes" target="_blank" rel="noopener">View repository →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Machine Learning · Recommender</div>
+          <h3>Content-Based Movie Recommender</h3>
+          <p>
+            Joins MovieLens 32M with IMDb metadata, turns each movie into a TF-IDF vector of
+            genres, tags, directors and writers, and recommends with cosine-similarity k-NN
+            over a rating-weighted user profile. CLI with 20 unit tests.
+          </p>
+          <ul class="tags">
+            <li>Python</li><li>Pandas</li><li>scikit-learn</li><li>SciPy</li>
+          </ul>
+          <!-- TODO: add a repo link if it's public -->
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Full-Stack · Team Project</div>
+          <h3>Record Shelf</h3>
+          <p>
+            Music library app. Built Spring Boot backend features (JWT auth, account
+            management, playlist CRUD), led QA with system and unit test plans, and ran the
+            team's Git workflow and code reviews.
+          </p>
+          <ul class="tags">
+            <li>Spring Boot</li><li>React</li><li>SQLite</li><li>Maven</li>
+          </ul>
+          <!-- TODO: add a repo link if it's public -->
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h4>Languages</h4>
+          <p>Python · SQL · Java · C++ · LaTeX</p>
+        </div>
+        <div>
+          <h4>Frameworks</h4>
+          <p>PyTorch · scikit-learn · Pandas · NumPy · OpenCV · FastAPI · Spring Boot · React</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <p>Git / GitHub · Linux · Maven · SQLite · Power Apps · Power Automate · Power BI</p>
+        </div>
+        <div>
+          <h4>Concepts</h4>
+          <p>System architecture · Data pipelines · Relational modeling · Testing · Mathematical modeling · Formal proofs</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Open to co-op roles, research collaborations and interesting conversations.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:longle1209@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/thanh-long-le-13893932" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Long-le9281" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Thanh Long Le · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
