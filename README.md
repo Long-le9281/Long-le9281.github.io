@@ -4,9 +4,7 @@ Personal portfolio site — plain HTML/CSS, no build step, served by GitHub Page
 
 ## Edit
 
-- `index.html` — content (filled from the Nov 2026 resume). Search for `TODO` for remaining placeholders (project repo links).
-- `resume.pdf` — linked from the Resume button. Replace it when the resume changes.
-- `style.css` — colours live in the `:root` tokens at the top (light and dark).
+- `index.html` — content (filled from the Nov 2026 resume). Search for `TODO` for remaining placeholders (project repo links).- `style.css` — colours live in the `:root` tokens at the top (light and dark).
 
 Preview locally:
 
